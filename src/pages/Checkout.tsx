@@ -18,6 +18,7 @@ export default function Checkout() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [orderedItems, setOrderedItems] = useState(items);
+  const [orderedTotal, setOrderedTotal] = useState(0);
   
   // Calculate shipping & total
   const hasFreeDelivery = totalItems >= 2;
@@ -68,6 +69,7 @@ export default function Checkout() {
 
       if (response.ok) {
         setOrderedItems([...items]);
+        setOrderedTotal(finalTotal); // snapshot before the cart is cleared
 
         // Track dynamic purchase event in Zaraz safely for TypeScript
         if (typeof window !== 'undefined' && (window as any).zaraz) {
@@ -128,8 +130,8 @@ export default function Checkout() {
                 </div>
               ))}
               <div className="pt-4 border-t border-brand-black/10 flex justify-between px-2">
-                <span className="text-xs font-bold uppercase opacity-60">Total Paid</span>
-                <span className="text-lg font-bold text-brand-orange">BDT {finalTotal}</span>
+                <span className="text-xs font-bold uppercase opacity-60">Total (Cash on Delivery)</span>
+                <span className="text-lg font-bold text-brand-orange">BDT {orderedTotal}</span>
               </div>
             </div>
           </div>
